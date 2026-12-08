@@ -6,7 +6,7 @@ Academic Operations and community managers work in the web app.
 
 - **Live:** https://argus-attendance.vercel.app (Vercel + Neon Postgres)
 - **Android app:** [latest APK](https://github.com/geetxnshgoyal/argus/releases/latest/download/argus.apk) ([all releases](https://github.com/geetxnshgoyal/argus/releases))
-- **iPhone:** built from source for now (see [below](#flutter-app)); App Store/TestFlight needs a paid Apple developer account
+- **iPhone:** installed from source by cable for now (see [below](#flutter-app)); TestFlight next
 
 ## What it does
 
@@ -105,8 +105,10 @@ flutter build ios --release --dart-define=ARGUS_API=https://argus-attendance.ver
 
 Install on a connected iPhone with `xcrun devicectl device install app --device <id> build/ios/iphoneos/Runner.app`
 (college Wi-Fi blocks wireless installs: use a cable or the phone's hotspot).
-Builds signed with a free Apple account stop opening after 7 days, and iPhones
-can't read Wi-Fi without a paid account, so the room card is Android-only.
+The app is `app.argus` on the paid team 675A56FHGZ, with App Attest and Wi-Fi
+information turned on (`ios/Runner/Runner.entitlements`); the live server needs
+`IOS_APP_ID=675A56FHGZ.app.argus`. iPhones report only the Wi-Fi they're
+connected to, so the Home room card is Android-only.
 
 ## Deployment
 
